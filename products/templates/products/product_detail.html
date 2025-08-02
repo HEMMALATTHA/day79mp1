@@ -1,0 +1,20 @@
+{% extends "products/base.html" %}
+{% block title %}Product Detail{% endblock %}
+{% block content %}
+<h2>{{ product.name }}</h2>
+
+<div class="mb-2">
+    <strong>Price:</strong> Rs. {{ product.price }}
+</div>
+<div class="mb-2">
+    <strong>Description:</strong> {{ product.description }}
+</div>
+<div class="mb-4">
+    <strong>In Stock:</strong> {{ product.in_stock|yesno:"✅ Yes,❌ No" }}
+</div>
+
+<a href="{% url 'product_edit' product.pk %}" class="btn btn-warning">✏️ Edit</a>
+<a href="{% url 'product_delete' product.pk %}" class="btn btn-danger">🗑️ Delete</a>
+<a href="{% url 'product_list' %}" class="btn btn-secondary">⬅ Back</a>
+{% endblock %}
+

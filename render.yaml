@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: inventory-sqlite
+    env: python
+    buildCommand: "pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate"
+    startCommand: "gunicorn inventory.wsgi:application"
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: inventory.settings
+      - key: SECRET_KEY
+        generateValue: true
